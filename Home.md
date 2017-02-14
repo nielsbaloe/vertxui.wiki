@@ -1,18 +1,21 @@
 # Fluent HTML
 
-Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. You do not need a generic javascript framework like jquery too: the javascript that is generated with VertxUI runs everywhere without any browserspecific fixes. It's not 2000 anymore, or so to say: "This is not your grandfathers javascript".
+Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. Any pure-css framework, like bootstrap or purecss or Jquery Mobile, is easy to handle with Fluent HTML, although you can also use it to write out more complex interaction or graphical stuff for existing web pages.
+
+You do not need a generic javascript framework like jquery, because the javascript that is generated with VertxUI runs everywhere without any browserspecific fixes. It's not 2000 anymore, or so to say: "This is not your grandfathers javascript".
 
 ## Start
 
-You will start out with Fluent.body or Fluent.header to get access to the body or header of your page. Fluent.document Fluent.window and Fluent.console are for direct browser access.
+You can start with Fluent.body or Fluent.header to get access to the body or header of your page. And Fluent.document Fluent.window and Fluent.console are for direct browser access.
 
     Fluent div = Fluent.body.div(null,"Hello world");
 
     Fluent.console.log("You just pressed F12 to see this message in your console.");
 
+
 ## Children
 
-Fluent is a children based language. It loves children. This is compatible with the descriptive nature: you're just describing your view by creating new children all the time. Don't worry about removing or adjusting graphical things, because that is what ViewOn and ViewOnBoth will do for you automaticly.
+Fluent is a children based language. It loves children. This is compatible with the descriptive nature: you're just describing your view by creating new children all the time. Don't worry about removing or adjusting graphical things, because that is what ViewOn and ViewOnBoth can do for you automaticly.
 
 You can add children by directly calling methods. The first parameter is practically always a css-class, the second the inner text:
 
@@ -20,7 +23,7 @@ You can add children by directly calling methods. The first parameter is practic
 
      body.div().ul().li("item","Olah");
 
-If you need more than one child, there are several ways to do so. You can create items with a capital which are not bind yet. With unbinded children you can now created children in a lot of ways, including giving a list of children to the constructor of ul(), create a seperate ul-object and add each of them individually, or add a stream.
+If you need more than one child, there are several ways to do so. You can create items with a capital which are not bind yet. With unbinded children you can now created children in a lot of ways, including giving a list of children to the constructor of ul(), create a seperate ul-object and add each .li individually, or add a stream.
 
 	<div>
 		<ul>
@@ -39,7 +42,7 @@ If you need more than one child, there are several ways to do so. You can create
 
 	body.div().ul(  Stream.of("Olah 1","Olah 2","Olah 3").forEach( s->Li("Item",s) ) );
 	
-## Attributes and such
+## Control over your features
 
 A normal fluent has access to these methods to set features:
 * .css(Css.*name*,"value") to set css
@@ -48,18 +51,18 @@ A normal fluent has access to these methods to set features:
 * .listen(*eventType*,event->{...}) to add listeners
 
 That should be enough. For your convenience, these are added too:
-* .tag() .css(Css.*name*) .att(Att.*name*) .txt() and .listen(*eventType*) to get the values
+* .tag() .css(Css.*name*) .att(Att.*name*) .txt() and .listen(*eventType*) to get values.
+* .click() .keyup() .keydown() .focus() .blur() .mouseup() .mousedown() as convenience listener methods.
 * .dom() to get the underlying dom node, and Fluent.getByElementId("id") when you start with an existing html page.
 * .id("set") and .id() for id's - although you will not be needing these at all, because you'll save the fluents.
-* .eval("javascript") for direct javascript execution.
 * .textNode() for creating a textnode - do not use this, try to avoid children and text together in a node.
 * .hide(boolean) for quick showing and hiding.
 
-An example: these are all equal
-
-    Li("YourClass", Span("explain","bladiebla")).css(Css.display,"block");
+An example: these expressions below are all equal. You can see it might be confusing to do too much at one line. It might be best if there are multiple children and attributes to set, to create a variable first (the last method below).
 
     Li().class("YourClass").css(Css.display,"block").span("explain").txt("bladiebla");
+
+    Li("YourClass", Span("explain","bladiebla")).css(Css.display,"block");
 
     Fluent li = Li().class("YourClass").css(Css.display,"block");
     li.span("explain","bladiebla");
@@ -70,7 +73,7 @@ When things change, you need ViewOn (or ViewOnBoth for two things). There are pr
 
     ViewOn<Model> view = body.add(models, m -> {
         if (m==null) {
-            return null;
+            return Div.h1("titler","Please move along, nothing to see here");
         }
         Fluent result=Div();
         result.span("Welcome to your done list");
@@ -78,12 +81,19 @@ When things change, you need ViewOn (or ViewOnBoth for two things). There are pr
         return result;
    }
 
-You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the class View has two callback methods called ...sync() which are called by the controller when the model has changed.
+You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the View class has a few ViewOn... objects, and two methods called ...sync() which are called by the controller when the model has changed.
 
-## Callbacks
+## Confusing stuff
 
+A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like <tagname attrName=attrValue>), and properties are things that you control as property (like inputField.value = ..., or result=inputField.value ). To make things confusing, some properties are also available as attribute (like 'checked'), and then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
 
+To prevent confusion, a few properties can be set and removed with attr(), and there are seperate dom*() methods to get the real life value. If you use these dom*() methods, the virtual DOM will get the change too, so that the visual recycling works well. Otherwise you can see some old text or checkboxes in your GUI because regarding to the Virtual DOM these could be re-used.
 
+   Input input = Input("css","text");
+   input.click( (fluent,event)-> {
+      String received=fluent.domValue();
+      // Without Virtual DOM updating: String received= ((InputEvent)event.getTarget()).getValue();
+      fluent.attr(Attr.value,"");
+   }
 
-## Adding external dependencies
 
