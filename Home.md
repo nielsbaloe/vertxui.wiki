@@ -85,15 +85,15 @@ You can now change your models list, and call view.sync() if your model has chan
 
 ## Confusing stuff
 
-A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like <tagname attrName=attrValue>), and properties are things that you control as property (like inputField.value = ..., or result=inputField.value ). To make things confusing, some properties are also available as attribute (like 'checked'), and then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
+A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like `<tagname attrName=attrValue>`), and properties are things that you control as property (like `inputField.value = ...`  or `result=inputField.value` ). To make things confusing, some properties are also available as attribute (like 'checked'), and then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
 
 To prevent confusion, a few properties can be set and removed with attr(), and there are seperate dom*() methods to get the real life value. If you use these dom*() methods, the virtual DOM will get the change too, so that the visual recycling works well. Otherwise you can see some old text or checkboxes in your GUI because regarding to the Virtual DOM these could be re-used.
 
-   Input input = Input("css","text");
-   input.click( (fluent,event)-> {
-      String received=fluent.domValue();
-      // Without Virtual DOM updating: String received= ((InputEvent)event.getTarget()).getValue();
-      fluent.attr(Attr.value,"");
-   }
+    Input input = Input("css","checkbox").att(Att.checked,"1");
+    input.clicked( (fluent,event)-> {
+      boolean received=fluent.domChecked();
+      // Without Virtual DOM updating: boolean received= ((InputEvent)event.getTarget()).getChecked();
+      fluent.attr(Attr.checked,null);
+    }
 
 
