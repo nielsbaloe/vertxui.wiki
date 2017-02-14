@@ -1,17 +1,20 @@
 # Fluent HTML
 
-Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. Any pure-css framework, like bootstrap or purecss or Jquery Mobile, is easy to handle with Fluent HTML, although you can also use it to write out more complex interaction or graphical stuff for existing web pages.
+Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. Any pure-css framework, like bootstrap or purecss or Jquery Mobile, is easy to handle with Fluent HTML, and you can also use it to write out more complex interaction or graphical stuff for existing web pages.
 
-You do not need a generic javascript framework like jquery, because the javascript that is generated with VertxUI runs everywhere without any browserspecific fixes. It's not 2000 anymore, or so to say: "This is not your grandfathers javascript".
+You don't need Vert.X as framework for Fluent HTML -any server environment that can serve files from /build/development or /build/production is fine- but Vert.X static file serving and file reloading (with Figwheely) it is supported out of the box with Vert.X
+
+You also do not need a generic javascript framework like jquery, because the javascript that is generated with VertxUI runs everywhere without any browserspecific fixes. It's not 2000 anymore, or so to say: "This is not your grandfathers javascript".
 
 ## Start
 
-You can start with Fluent.body or Fluent.header to get access to the body or header of your page. And Fluent.document Fluent.window and Fluent.console are for direct browser access.
+You can start with Fluent.body or Fluent.header to get access to the body or header of your page. Use Fluent.document Fluent.window and Fluent.console for direct browser access.
 
     Fluent div = Fluent.body.div(null,"Hello world");
 
     Fluent.console.log("You just pressed F12 to see this message in your console.");
 
+    Fluent.window.alert("Hi there");
 
 ## Children
 
@@ -81,13 +84,13 @@ When things change, you need ViewOn (or ViewOnBoth for two things). There are pr
         return result;
    }
 
-You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the View class has a few ViewOn... objects, and two methods called ...sync() which are called by the controller when the model has changed.
+You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the View class has a few ViewOn... classmembers, and only a few methods called ...sync() which are called by the controller when the model has changed.
 
 ## Confusing stuff
 
-A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like `<tagname attrName=attrValue>`), and properties are things that you control as property (like `inputField.value = ...`  or `result=inputField.value` ). To make things confusing, some properties are also available as attribute (like 'checked'), and then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
+A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like `<tagname attrName=attrValue>`), and properties are things that you control with a dot-notation (like `inputField.value = ...`  or `result=inputField.value` ). To make things confusing, some properties are also available as attribute (like 'checked'), then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
 
-To prevent confusion, a few properties can be set and removed with attr(), and there are seperate dom*() methods to get the real life value. If you use these dom*() methods, the virtual DOM will get the change too, so that the visual recycling works well. Otherwise you can see some old text or checkboxes in your GUI because regarding to the Virtual DOM these could be re-used.
+To prevent confusion, inside Fluent a few properties can be set and removed with attr() too. There are seperate .dom*() methods to get the real life value for input fields. If you use these .dom*() methods, the virtual DOM will get the change too, so that the visual recycling of Fluent works well. Otherwise you can see some old text or checkboxes in your GUI because regarding to the Virtual DOM these could be re-used.
 
     Input input = Input("css","checkbox").att(Att.checked,"1");
     input.clicked( (fluent,event)-> {
