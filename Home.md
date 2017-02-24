@@ -18,7 +18,7 @@ You can start with Fluent.body or Fluent.header to get access to the body or hea
 
 ## Children
 
-Fluent is a children based language. It loves children. This is compatible with the descriptive nature: you're just describing your view by creating new children all the time. Don't worry about removing or adjusting graphical things, because that is what ViewOn and ViewOnBoth can do for you automaticly.
+Fluent is a children based language. It loves children. This is compatible with the descriptive nature: you're just describing your view by creating new children all the time. Don't worry about removing or adjusting graphical things, because that is what ViewOn and ViewOnBoth can do for you automaticly. So don't start changing the DOM yourself, you probably want to make a state out of it or a model for it.
 
 You can add children by directly calling methods. The first parameter is practically always a css-class, the second the inner text:
 
@@ -85,6 +85,24 @@ When things change, you need ViewOn (or ViewOnBoth for two things). There are pr
    }
 
 You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the View class has a few ViewOn... classmembers, and only a few methods called ...sync() which are called by the controller when the model has changed.
+
+## Creating Components
+
+By writing ViewOn constructions, you are already writing components. In bigger projects, you can easily write classes that extend from ViewOn. I can imagine several extends-ViewOn classes in a big project. However, you can also do the same at HTML level; the MVCBootstrap example has one minor example of that:
+
+    public class ComponentDatePicker extends Fluent {
+
+	public ComponentDatePicker() {
+		super("INPUT", null);
+		classs("form-control").att(Att.type, "text").id("datepicker");
+
+		// The non-component version was:
+		// Input("form-control", "text").id("datepicker");
+
+	    }
+    }
+
+
 
 ## Confusing stuff
 
