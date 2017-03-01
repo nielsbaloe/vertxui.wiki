@@ -93,7 +93,7 @@ You can now change your models list, and call view.sync() if your model has chan
 
 By writing ViewOn objects, you are already writing view components! In bigger projects, you can easily write lots of classes that extend from ViewOn. I can imagine several extends-ViewOn classes in a big project.
 
-However, you can also do the same at HTML+CSS level, which is more or less the 'traditional' way of thing about view components. The MVCBootstrap example has one minor example of that:
+However, you can also do the same at HTML+CSS level, which is more or less the 'traditional' way of thinking about view components. The MVCBootstrap example has one minor example of that:
 
     public class ComponentDatePicker extends Fluent {
 
