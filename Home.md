@@ -63,32 +63,37 @@ That should be enough. For your convenience, these are added too:
 
 An example: these expressions below are all equal. You can see it might be confusing to do too much at one line. It might be best if there are multiple children and attributes to set, to create a variable first (the last method below).
 
+    // Should be fine, when you understand that you have created a new child with .span(... .
     Li().class("YourClass").css(Css.display,"block").span("explain").txt("bladiebla");
 
+    // Not ideal
     Li("YourClass", Span("explain","bladiebla")).css(Css.display,"block");
 
+    // Ideal
     Fluent li = Li().class("YourClass").css(Css.display,"block");
     li.span("explain","bladiebla");
 
 ## ViewOn and ViewOnBoth
 
-When things change, you need ViewOn (or ViewOnBoth for two things). There are proper examples in the examples package, but here is a teaser:
+When things change, you probably want to use ViewOn (or ViewOnBoth for two things) instead of changing the DOM yourself (which can be very complex in real life situations and therefore less reliable and less advisable). There are proper examples in the examples package, but here is a teaser:
 
     ViewOn<Model> view = body.add(models, m -> {
         if (m==null) {
-            return Div.h1("titler","Please move along, nothing to see here");
+            return Div().h1("titlerCssClass","Please move along, nothing to see here");
         }
         Fluent result=Div();
-        result.span("Welcome to your done list");
+        result.span("List of things that are done");
         result.ul(m.stream().filter(i->i.isDone()).forEach(i->Li("item",i.getName()));
         return result;
    }
 
 You can now change your models list, and call view.sync() if your model has changed. This way of scripting can be seen in the TodoMvc and MvcBootstrap files: the View class has a few ViewOn... classmembers, and only a few methods called ...sync() which are called by the controller when the model has changed.
 
-## Creating Components
+## Creating view components
 
-By writing ViewOn constructions, you are already writing components. In bigger projects, you can easily write classes that extend from ViewOn. I can imagine several extends-ViewOn classes in a big project. However, you can also do the same at HTML level; the MVCBootstrap example has one minor example of that:
+By writing ViewOn objects, you are already writing view components! In bigger projects, you can easily write lots of classes that extend from ViewOn. I can imagine several extends-ViewOn classes in a big project.
+
+However, you can also do the same at HTML+CSS level, which is more or less the 'traditional' way of thing about view components. The MVCBootstrap example has one minor example of that:
 
     public class ComponentDatePicker extends Fluent {
 
@@ -97,24 +102,21 @@ By writing ViewOn constructions, you are already writing components. In bigger p
 		classs("form-control").att(Att.type, "text").id("datepicker");
 
 		// The non-component version was:
-		// Input("form-control", "text").id("datepicker");
-
+		// Input("form-control").att(Att.type, "text").id("datepicker");
 	    }
     }
-
-
 
 ## Confusing stuff
 
 A browser can get pretty confusing when attributes and properties are explained - there is a whole range of Internet Explorers that dealt wrongly with that. Attributes are things you add inside a DOM tag (like `<tagname attrName=attrValue>`), and properties are things that you control with a dot-notation (like `inputField.value = ...`  or `result=inputField.value` ). To make things confusing, some properties are also available as attribute (like 'checked'), then the attribute represent the default value - or property default* is used for that (like .defaultValue). Are you still there?
 
-To prevent confusion, inside Fluent a few properties can be set and removed with attr() too. There are seperate .dom*() methods to get the real life value for input fields. If you use these .dom*() methods, the virtual DOM will get the change too, so that the visual recycling of Fluent works well. Otherwise you can see some old text or checkboxes in your GUI because regarding to the Virtual DOM these could be re-used.
+To prevent confusion, inside Fluent a few properties can be set and removed with attr() too. There are seperate .dom*() methods to get the real life value for input fields. If you use these .dom*() methods, the virtual DOM will get the change too, so that the visual recycling of Fluent works well. Otherwise you can see some old text or checkboxes in your form fields.
 
-    Input input = Input("css","checkbox").att(Att.checked,"1");
+    Input input = Input("cssClass","checkbox").att(Att.checked,"1");
     input.clicked( (fluent,event)-> {
-      boolean received=fluent.domChecked();
-      // Without Virtual DOM updating: boolean received= ((InputEvent)event.getTarget()).getChecked();
-      fluent.attr(Attr.checked,null);
+      boolean received = fluent.domChecked();
+      // Without Virtual DOM updating: boolean received = ((InputEvent)event.getTarget()).getChecked();
+      ...
     }
 
 
