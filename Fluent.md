@@ -1,6 +1,4 @@
-# Fluent
-
-Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. Any pure-css framework, like bootstrap or purecss or Jquery Mobile, is easy to handle with Fluent HTML, and you can also use it to write out more complex interaction or graphical stuff for existing web pages.
+Fluent HTML inside VertxUI is a descriptive replacement for Javascript + HTML. You will need a .css file for your layout too. Any pure-css framework, like bootstrap or purecss (or Jquery Mobile), is easy to handle with Fluent HTML, and you can also use it to write out more complex interaction or graphical stuff for existing web pages.
 
 You don't need Vert.X as framework for Fluent HTML -any server environment that can serve files from /build/development or /build/production is fine- but Vert.X static file serving and file reloading (with Figwheely) it is supported out of the box with VertxUI.
 
